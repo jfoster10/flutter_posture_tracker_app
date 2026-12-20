@@ -26,55 +26,55 @@ class _SecondRouteState extends State<SecondRoute> {
         child: Column(
           spacing: 20,
           children: [
-             Expanded(
-                child: FutureBuilder(
-                  future: fileService.checkFiles(),
-                  builder: (context, snapshot){
+            Expanded(
+              child: FutureBuilder(
+                future: fileService.checkFiles(),
+                builder: (context, snapshot){
 
-                    if(!snapshot.hasData) return CircularProgressIndicator();
+                  if(!snapshot.hasData) return CircularProgressIndicator();
 
-                    return ListView(
-                      children: snapshot.data!.map((file) => ListTile(
-                        title: Text(file),
+                  return ListView(
+                    children: snapshot.data!.map((file) => ListTile(
+                      title: Text(file),
 
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ElevatedButton(
+                            onPressed: () async {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (context) => Plot(passedFile: file),
+                                ),
+                              );
+                            },
+                            child: const Text('Load'),
+                            /*
+                              final value = await fileService.readCsv("test_filename");
+                              print("Loaded: $value");
+                            },
+                            */
+                          ),
                             ElevatedButton(
-                              onPressed: () async {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute<void>(
-                                    builder: (context) => Plot(passedFile: file),
-                                  ),
-                                );
-                              },
-                              child: const Text('Load'),
-                              /*
-                                final value = await fileService.readCsv("test_filename");
-                                print("Loaded: $value");
-                              },
-                              */
-                            ),
-                             ElevatedButton(
-                              onPressed: () async {
-                                await fileService.deleteFile(file);
-                                if(mounted){
-                                  setState((){});
-                                }
-                              },
-                              child: const Text('Delete'),
-                            ),
-                          ],
-                        ),
-                          
-                      )).toList(),
-                    );
-                  }
-                ),
+                            onPressed: () async {
+                              await fileService.deleteFile(file);
+                              if(mounted){
+                                setState((){});
+                              }
+                            },
+                            child: const Text('Delete'),
+                          ),
+                        ],
+                      ),
+                        
+                    )).toList(),
+                  );
+                }
               ),
+            ),
 
-            const Text("Yo wassup my guy please enter a file name or smth"),
+            /*const Text("Yo wassup my guy please enter a file name or smth"),
 
 
             SizedBox(
@@ -136,7 +136,7 @@ class _SecondRouteState extends State<SecondRoute> {
 
                 
                 ],
-              ),
+              ),*/
           ]
         ),
       ),
